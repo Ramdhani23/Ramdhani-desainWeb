@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Desain Responsif</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style type="text/css">
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 10px;
+            font-family: Arial, sans-serif;
+        }
+
+        #wrapper{
+            margin: auto;
+            width: 100%;
+        }
+
+        #header{
+            height: 150px;
+            padding: 20px;
+            border: 2px solid red;
+            background: #ffe6e6;
+        }
+
+        #nav{
+            margin: 20px auto;
+            padding: 20px;
+            border: 2px solid red;
+            background: #f9f9f9;
+        }
+
+        #nav::after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+        .box{
+            float: left;
+            width: 22%;
+            margin: 0 4% 0 0;
+            height: 120px;
+            background: red;
+            border: 2px solid darkred;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .box:last-child {
+            margin-right: 0;
+        }
+
+        #footer{
+            padding: 20px;
+            height: 120px;
+            border: 2px solid red;
+            background: #ffe6e6;
+            clear: both;
+        }
+
+        /* Tablet - 2 Kolom */
+        @media only screen and (max-width: 1080px){
+            .box{
+                width: 48%;
+                margin: 0 4% 20px 0;
+            }
+
+            .box:nth-child(2n) {
+                margin-right: 0;
+            }
+        }
+
+        /* Smartphone - 1 Kolom */
+        @media only screen and (max-width: 640px){
+            .box{
+                width: 100%;
+                margin: 0 0 20px 0;
+            }
+
+            .box:last-child {
+                margin-bottom: 0;
+            }
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <div id="wrapper">
+        <div id="header">
+            <h2>Header</h2>
+        </div>
+
+        <div id="nav">
+            <h2>Services</h2>
+            <div class="box">BOX 1</div>
+            <div class="box">BOX 2</div>
+            <div class="box">BOX 3</div>
+            <div class="box">BOX 4</div>
+        </div>
+
+        <div id="footer">
+            <h2>Footer</h2>
+        </div>
+    </div>
+
+</body>
+</html>

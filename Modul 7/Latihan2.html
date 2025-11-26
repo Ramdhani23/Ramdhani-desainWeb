@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jam Digital</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .clock-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        #date {
+            font-size: 24px;
+            color: #555;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        #day {
+            font-size: 18px;
+            color: #764ba2;
+            margin-bottom: 30px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        #clock {
+            font-size: 72px;
+            font-weight: bold;
+            color: #667eea;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 5px;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        #toggleBtn {
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            background-color: #667eea;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        #toggleBtn:hover {
+            background-color: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(118, 75, 162, 0.4);
+        }
+
+        #toggleBtn:active {
+            transform: translateY(0);
+        }
+
+        .status {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #666;
+            font-weight: bold;
+        }
+
+        .running {
+            color: #4CAF50;
+        }
+
+        .stopped {
+            color: #f44336;
+        }
+    </style>
+</head>
+<body>
+    <div class="clock-container">
+        <h1>Jam Digital</h1>
+        <div id="day">MINGGU</div>
+        <div id="date">02 November 2025</div>
+        <div id="clock">00:00:00</div>
+        <button id="toggleBtn">START</button>
+        <div class="status" id="status">Status: <span class="stopped">STOPPED</span></div>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            let interval = null;
+            let isRunning = false;
+
+            const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+            const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 
+                          'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+
+            function addZero(num) {
+                return num < 10 ? '0' + num : num;
+            }
+
+            function updateClock() {
+                const now = new Date();
+                
+                // Update jam
+                const hours = addZero(now.getHours());
+                const minutes = addZero(now.getMinutes());
+                const seconds = addZero(now.getSeconds());
+                $('#clock').text(hours + ':' + minutes + ':' + seconds);
+                
+                // Update hari
+                const dayName = days[now.getDay()];
+                $('#day').text(dayName.toUpperCase());
+                
+                // Update tanggal
+                const date = addZero(now.getDate());
+                const month = months[now.getMonth()];
+                const year = now.getFullYear();
+                $('#date').text(date + ' ' + month + ' ' + year);
+            }
+
+            $('#toggleBtn').click(function() {
+                if (isRunning) {
+                    // Stop clock
+                    clearInterval(interval);
+                    $(this).text('START');
+                    $('#status').html('Status: <span class="stopped">STOPPED</span>');
+                    isRunning = false;
+                } else {
+                    // Start clock
+                    updateClock(); // Update immediately
+                    interval = setInterval(updateClock, 1000);
+                    $(this).text('STOP');
+                    $('#status').html('Status: <span class="running">RUNNING</span>');
+                    isRunning = true;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

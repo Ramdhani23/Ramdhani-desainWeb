@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Layout Website - HTML dan CSS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f0f0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            border: 3px solid #0066cc;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .sidebar {
+            float: left;
+            width: 200px;
+            background-color: #fff;
+            padding: 20px;
+        }
+
+        .logo {
+            width: 150px;
+            height: 150px;
+            border: 3px solid #00bcd4;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            background-color: white;
+        }
+
+        .logo-inner {
+            width: 120px;
+            height: 120px;
+            border: 2px solid #00bcd4;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: #00bcd4;
+        }
+
+        .artikel-populer {
+            background-color: #0000cc;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .sidebar-menu li a {
+            text-decoration: none;
+            color: #333;
+            display: block;
+        }
+
+        .sidebar-menu li:hover {
+            background-color: #f0f0f0;
+        }
+
+        .main-content {
+            margin-left: 200px;
+            min-height: 500px;
+        }
+
+        .header-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('data:image/svg+xml,<svg xmlns="c:\Users\muham\OneDrive\Documents\SEMESTER 3\UNS-Adakan-Wisuda-Sekali-Setiap-Bulan.webp" viewBox="0 0 800 250"><rect fill="%23567890" width="800" height="250"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            position: relative;
+        }
+
+        .header-image::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 50px;
+            width: 150px;
+            height: 150px;
+            background-color: rgba(255,255,255,0.3);
+            border-radius: 50%;
+        }
+
+        .header-image::after {
+            content: '';
+            position: absolute;
+            top: 50px;
+            right: 80px;
+            width: 80px;
+            height: 120px;
+            background-color: rgba(139,69,19,0.6);
+            clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+        }
+
+        .header-text {
+            text-align: center;
+            z-index: 1;
+        }
+
+        .header-text h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .header-text p {
+            font-size: 24px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .navbar {
+            background-color: #0000cc;
+            display: flex;
+            position: relative;
+        }
+
+        .navbar a {
+            color: white;
+            padding: 15px 20px;
+            text-decoration: none;
+            text-align: center;
+            font-weight: bold;
+            border-right: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .navbar a:hover {
+            background-color: #0000aa;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #0000cc;
+            min-width: 160px;
+            z-index: 1;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-content a {
+            border-right: none;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .welcome {
+            color: #0000cc;
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .description {
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #666;
+        }
+
+        .description a {
+            color: #0000cc;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .galeri-title {
+            color: #0000cc;
+            font-size: 28px;
+            margin: 30px 0 20px;
+        }
+
+        .galeri {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .galeri-item {
+            width: 200px;
+            height: 200px;
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .galeri-item img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .footer {
+            background-color: #0000cc;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            border-radius: 0 0 50% 50% / 0 0 20% 20%;
+        }
+
+        .footer p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="logo">
+                <div class="logo-inner">
+                    🔥
+                </div>
+            </div>
+            <div class="artikel-populer">Artikel Populer</div>
+            <ul class="sidebar-menu">
+                <li><a href="#desain">DESAIN WEB</a></li>
+                <li><a href="#html">HTML</a></li>
+                <li><a href="#css">CSS</a></li>
+                <li><a href="#lain">Lain lain</a></li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <div class="header-image">
+                <div class="header-text">
+                    <h1>Belajar Layout Website</h1>
+                    <p>Menggunakan HTML dan CSS</p>
+                </div>
+            </div>
+
+            <div class="navbar">
+                <a href="#home">HOME</a>
+                <a href="#tentang">TENTANG</a>
+                <div class="dropdown">
+                    <a href="#galeri">GALERI</a>
+                    <div class="dropdown-content">
+                        <a href="#video">VIDEO</a>
+                        <a href="#photo">PHOTO</a>
+                    </div>
+                </div>
+                <a href="#kontak">KONTAK</a>
+                <a href="#daftar">DAFTAR ISI</a>
+                <a href="#buku">BUKU TAMU</a>
+            </div>
+
+            <div class="content">
+                <h2 class="welcome">Selamat Datang</h2>
+                <p class="description">
+                    Belajar Membuat Layout Desain Web menggunakan HTML dan CSS dengan mudah.
+                </p>
+                <p class="description">
+                    Untuk belajar HTML klik halaman <a href="#html">HTML</a> dan belajar CSS ke halaman <a href="#css">CSS</a>
+                </p>
+
+                <h3 class="galeri-title">Galeri</h3>
+                <div class="galeri">
+                    <div class="galeri-item">
+                        <svg width="150" height="150" viewBox="0 0 150 150">
+                            <rect fill="#ddd" width="150" height="150" rx="10"/>
+                            <circle cx="75" cy="60" r="30" fill="#9370db"/>
+                            <path d="M 50 100 Q 75 120 100 100" stroke="#9370db" stroke-width="3" fill="none"/>
+                        </svg>
+                    </div>
+                    <div class="galeri-item">
+                        <svg width="150" height="150" viewBox="0 0 150 150">
+                            <rect fill="#ddd" width="150" height="150" rx="10"/>
+                            <polygon points="75,30 100,70 50,70" fill="#ff0000"/>
+                            <polygon points="75,80 100,120 50,120" fill="#0000ff"/>
+                        </svg>
+                    </div>
+                    <div class="galeri-item">
+                        <svg width="150" height="150" viewBox="0 0 150 150">
+                            <rect fill="#000" width="150" height="150" rx="10"/>
+                            <ellipse cx="75" cy="75" rx="40" ry="60" fill="#00bcd4" opacity="0.7"/>
+                            <circle cx="75" cy="50" r="20" fill="#00bcd4" opacity="0.5"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© Copyright 2020. All Right Reserved</p>
+            <p>Prodi Pendidikan Teknik Informatika dan Komputer</p>
+            <p>Universitas Sebelas Maret</p>
+        </div>
+    </div>
+</body>
+</html>

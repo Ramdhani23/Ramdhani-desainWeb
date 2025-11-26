@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Sederhana</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .calculator {
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            font-size: 16px;
+        }
+
+        button {
+            width: 48%;
+            padding: 10px;
+            margin: 5px 1%;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        #hasil {
+            margin-top: 15px;
+            padding: 10px;
+            background: #f0f0f0;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <h2>Kalkulator Sederhana</h2>
+        
+        <input type="number" id="angka1" placeholder="Angka 1">
+        <input type="number" id="angka2" placeholder="Angka 2">
+
+        <div>
+            <button onclick="hitung('+')" >+ Jumlah</button>
+            <button onclick="hitung('-')">- Kurang</button>
+            <button onclick="hitung('*')">× Kali</button>
+            <button onclick="hitung('/')">÷ Bagi</button>
+        </div>
+
+        <div id="hasil">Hasil: 0</div>
+    </div>
+
+    <script>
+        function hitung(operasi) {
+            const a = parseFloat(document.getElementById('angka1').value);
+            const b = parseFloat(document.getElementById('angka2').value);
+            let hasil;
+
+            if (isNaN(a) || isNaN(b)) {
+                document.getElementById('hasil').textContent = 'Masukkan angka!';
+                return;
+            }
+
+            if (operasi === '+') hasil = a + b;
+            else if (operasi === '-') hasil = a - b;
+            else if (operasi === '*') hasil = a * b;
+            else if (operasi === '/') {
+                if (b === 0) {
+                    document.getElementById('hasil').textContent = 'Tidak bisa bagi 0!';
+                    return;
+                }
+                hasil = a / b;
+            }
+
+            document.getElementById('hasil').textContent = 'Hasil: ' + hasil;
+        }
+    </script>
+</body>
+</html>
